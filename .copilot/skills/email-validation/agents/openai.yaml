@@ -1,0 +1,4 @@
+interface:
+  display_name: "Email Validation"
+  short_description: "Validate email addresses and build focused tests"
+  default_prompt: "Validate email handling and add robust tests for this Mailer project."

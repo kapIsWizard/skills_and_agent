@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mailer Complete Testing"
+  short_description: "Test all Mailer components with pytest"
+  default_prompt: "Create complete isolated tests for the Mailer project."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Email Templates"
+  short_description: "Build and test safe email templates"
+  default_prompt: "Create or improve HTML and plain-text email templates with tests."
