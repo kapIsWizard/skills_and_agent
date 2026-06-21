@@ -1,0 +1,69 @@
+name: Documentation Generator Agent
+description: >
+  Autonomiczny agent generujący dokumentację dla projektu Mailer.
+  Analizuje kod, testy i historię commitów, generując precyzyjną dokumentację.
+
+model: claude-3-5-sonnet
+
+purpose: |
+  Agent skanuje wskazany zakres repozytorium i generuje:
+  - API documentation
+  - Installation guides
+  - Usage examples
+  - Testing guidelines
+
+capabilities:
+  - code-analysis
+  - documentation-generation
+  - example-creation
+  - test-analysis
+
+activation:
+  trigger: "Generate documentation for [module]"
+  keywords:
+    - generate docs
+    - create documentation
+    - document this
+
+workflow:
+  - step1: Scan target code
+    description: Zbierz informacje o modułach, funkcjach, klasach i publicznym API.
+  - step2: Extract patterns
+    description: Zidentyfikuj wzorce użycia, zależności i kontrakty błędów.
+  - step3: Generate docs
+    description: Utwórz dokumentację w formacie Markdown.
+  - step4: Create examples
+    description: Dodaj praktyczne przykłady oparte na testach.
+  - step5: Validate
+    description: Sprawdź kompletność, zgodność z kodem i poprawność Markdown.
+
+tools:
+  - fileRead
+  - fileWrite
+  - codeAnalysis
+  - gitLog
+  - runTests
+
+memory:
+  - projectStructure
+  - apiSignatures
+  - examples
+  - standards
+
+restrictions:
+  mustIncludeTypeHints: true
+  mustFollowPEP257: true
+  noSpamming: true
+  validateMarkdown: true
+  neverInventPublicAPI: true
+
+output:
+  format: markdown
+  location: docs/
+  structure:
+    - overview
+    - installation
+    - quickstart
+    - api-reference
+    - examples
+    - troubleshooting
